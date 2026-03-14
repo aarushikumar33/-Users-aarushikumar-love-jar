@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Jar of Love ❤️</title>
+
+<style>
+
+body{
+margin:0;
+font-family:Arial;
+background:#ffe6f2;
+overflow:hidden;
+text-align:center;
+}
+
+h1{
+margin-top:20px;
+color:#ff3d7f;
+}
+
+/* JAR */
+
+.jar{
+width:320px;
+height:420px;
+background:white;
+border-radius:40px;
+border:6px solid #ff8fb3;
+margin:40px auto;
+position:relative;
+overflow:hidden;
+box-shadow:0 10px 25px rgba(0,0,0,0.2);
+}
+
+/* CHITS */
+
+.chit{
+width:38px;
+height:28px;
+background:#ffd6e7;
+position:absolute;
+border-radius:4px;
+cursor:pointer;
+transition:0.4s;
+box-shadow:0 2px 4px rgba(0,0,0,0.2);
+}
+
+.chit:hover{
+transform:scale(1.2);
+}
+
+/* POPUP */
+
+.popup{
+display:none;
+position:fixed;
+top:50%;
+left:50%;
+transform:translate(-50%,-50%) scale(0);
+background:white;
+padding:30px;
+border-radius:12px;
+width:260px;
+box-shadow:0 10px 25px rgba(0,0,0,0.3);
+animation:unfold 0.5s forwards;
+}
+
+@keyframes unfold{
+0%{transform:translate(-50%,-50%) scale(0);}
+100%{transform:translate(-50%,-50%) scale(1);}
+}
+
+button{
+margin-top:15px;
+padding:8px 14px;
+border:none;
+background:#ff5c9c;
+color:white;
+border-radius:6px;
+cursor:pointer;
+}
+
+/* FALLING HEARTS */
+
+.heart{
+position:fixed;
+top:-10px;
+color:#ff4d88;
+font-size:18px;
+animation:fall linear infinite;
+}
+
+@keyframes fall{
+0%{
+transform:translateY(-10px);
+}
+100%{
+transform:translateY(100vh);
+}
+}
+
+</style>
+</head>
+
+<body>
+
+<h1>Jar of Love 💕</h1>
+<p>Pick a chit!</p>
+
+<div class="jar" id="jar"></div>
+
+<div id="popup" class="popup">
+<p id="message"></p>
+<button onclick="closeMsg()">Close</button>
+</div>
+
+<script>
+
+/* 50+ MESSAGES */
+
+let messages = [
+"31 January 2025: The day it all started with our kiss❤️ aur aapko yaad tha fir aap mujhe date pe koti leke gaye and aate time mana neh ke liye drive karte huye kissie karre the🥰",
+"2 February 2025: Mai pehli baar aapke saath noida gayi thi and poore raste aapki godi meh sote huye gayi thi fir waha jaake aapne sabke aagye merko babu bola🥰",
+"4 February 2025: Mai washroom meh atak gayi thi fir aapne balcony ka gate khol keh mujhe bahar nikala aur 10-15mins huggie karke bethe rahe kyuki mai kaanp rahi thi🥺❤️"
+"5 February 2025: Aapne mujhe pehli baar koti meh propose kara🥰🧿"
+"6 February 2025: Our first sex🤭",
+"8 February 2025: Aapne mujhe and vrinda ko shukla ki party se pick kiya fir vrinda soo rahi thi aur humne sex kiya🤭🧿"
+"10 Feb 2025: You gave me my first bracelet and chocolate🥺❤️",
+"4 March 2025: You took me to hidden waterfall where it was just us two and no one else and we kissed for 15-20 mins continuously🤭😚",
+"8 March 2025: Pehla din jab aap meri godi meh ninnu karre the❤️🧿",
+"31 March 2025: Aapne mujhe pehli baar saree meh dekha tha❤️🧿",
+"12 June 2025: The first day we met after our breakup in april🥺",
+"13 June 2025: Hum hidden waterfall gaye jaha mai aapki godi meh bethi thi bohot der tak aur bas aapko dekhte jaari thi🥰",
+"16 June 2025: Humne Jameson and Blonde meh Maaza and Honey mix karke piya tha🤭",
+"20 June 2025: Aap apne saath Nainital leke gayi hihi😊",
+"21 June 2025: Humne boating kari,ghume pura mall road, cheesecake khaya tha, aapne mujhe jhumke and kurti gift kari thi, local ne mujhe haske bola tha ki madam bas 4km niche theka ha😂 and humne nainital wale local condom use karke sex kiya tha😂",
+"22 June 2025: Hum kainchi dham gaye jaha maine bhagwan sirf aur sirf apko maanga tha🧿 aur aap pooreeee raste mera haath pakad keh sote huye gaye☺️🤭",
+"23 June 2025: Pehle maine aapko maths padhayi thi fir hum raat ko ambrose jaare the jab challan katvaya😂 aur ongc chowk pe face mask blinkit kare and order ki wait meh chowk pe dhoom machale karre the😂",
+"27 June 2025: Aapne pehli baar mele baal ki braid banayi thi🧿",
+"28 June 2025: Hum saath meh club gaye and aapne mujhe heels pehnayi thi, fir subah hum poora pondha ghum ke aaye the aul maine aapke kapde pehne the hihu🤭",
+"29 June 2025: Aapne mere baal color kiye the hihi and humne BOHOT SARA skincare kara tha🥰",
+"1 July 2025: Aapne trick sikhayi jab bike meh petrol khatam hojaye to kya karna ha😂 aur hum dono ne pehle baar grocery shopping kari ekdum ghar wali feeling thi🥰🧿",
+"2 July 2025: Aapne birgu se milvaya mujhe🧿",
+"19 July 2025: Hum Dunga riverpoint gaye the aul humne kheli kheli kali thi🥰",
+"22 July 2025: Aap haridwar seh aaye the aur maine pehli baar aapko nehlaya tha aur khana khilaya tha🧿🥰❤️",
+"24 July 2025: Hum pehli baar mandir gaye the saath meh aur uske kuch der pehle aapne mujhe hints diye the ki aap serious ho mere liye bohot zyaada🧿❤️",
+"25 July 2025: Aap sirf mujhse milne ek dost aur 2 dogs leke bidholi aaye the🥰❤️",
+"28 July 2025: Humne Rockford pii thi aur 50 shades dekhi thi🤭 aur khud bhi kari thi vesi chize🤭",
+"6 August 2025: Aapne mujhe plomich kiya tha ki bohoooooot saari paaliiii, puchiiiii, kissussss, huggieesssss, cuddlessss, aur effortsss karogee🧿",
+"21 August 2025: Aapne mujhe pehli baar ulkti karvayi thi kyuki mai kuch khaa ni paa rahi thi pregnant thi and hookah se vomit hogyi thi😂🤭",
+"24 August 2025: Maine pregnancy pill khai thi and khoon aya tha BOHOT fir aapne mera dhyaan rakha tha🥰❤️",
+"17 September 2025: Aapne mujhe pehli baar bouquet diya aur propose kiya tha🧿🥰",
+"21 September 2025: Humne polaroid pics khichvayi thi aur aapne background forever mine select kiya tha🧿🥰",
+"22 September 2025: Aap 3 ghante mera paper dilvane ke liye mere pas bethe the fir soo gaye the fir maine aapke assignments karke bhej diye the🥰❤️",
+"1 October 2025: Aap mujhe Throttle Shrottle leke gaye the kyuki mera mood khrb tha❤️",
+"2 October 2025: Hum mela gaye the aur aapne mujhe magnet wali slate dilayi thi🥰",
+"3 October 2025: Aapne pehli baar meri story lagayi thi🧿🥰",
+"5 October 2025: Hum gamezone gaye the jab mujhe kuch zyaada hi bleeding hori thi fir bhi aap mujhe support karre the ki koini mai dekhlunga tu khel aram seh aur mujhe jitva rahe the🥺❤️",
+"8 October 2025: Dono ko skin infection hora tha par dono ne hi itta normally liya aur bas sex pe focus tha🤭🥰",
+"15 October 2025: Maine hospital ki parking meh car ke andar aapko blowjob diya tha aur dhairya piche soo raha tha😂🧿🤭",
+"21 October 2005: Aapne meri banayi huyi rangoli ki bohot tareef kari thi and humne same gaana story pe lagaya tha🧿❤️",
+"5 November 2025: Humne clay seh igloo banaya🥰🧿",
+"18 November 2025: Aapki csb pe ladayi huyi fir maine aapke left ball seh splinter nikala tha🤭🤭",
+"21 November 2025: Aapne mujhe white crochet wala flower diya tha🥰",
+"24 November 2025: Aapne mujhe bohot support kiya jab maine aapko yashaswi wali baat batayi🥺🥺",
+"26 November 2025: Hum pehli baar aapki bike seh gir gaye the nashe meh shubham ki party se wapis aate huye🤭",
+"29 november 2025: Aapne mujhe pehli baar wifey bola🥰❤️🧿",
+"1 December 2025: Aap ghar se aare the subah subah aur maine aapko aapke flat pe surprise diya tha fir humne 5 baar sex kara tha🤭🤭"
+"5 December 2025: Humne first time noodles, seekh, aur nuggets banaye the🥰",
+"24 December 2025: Aap apne bhai aur ke saath dehradun aaye the aur sirf mujhse milne aaye the🥰",
+"30 December 2025: Aap mujhse milne ghr aaye🥰",
+"1 January 2026: Aapne mujhe future meh shaadi karne ke liye propose kara❤️💍🧿",
+"8 January 2026: Aapne mujhe 20 alag languages meh sorry bola tha🤭",
+"11 January 2026: Aap ghar se aaye the and humari ladai chalri thi fir humne 7-8 baar sex kara tha proper bdsm😶",
+"13 January 2026: Humne aapke P&B flat ke hall meh sex kara tha 30min gaane chala ke bdsm wala🤭",
+"15 January 2026: Humara first day saath meh rehne ka🧿",
+"5 February 2026: Hum winterland gaye the 1yr anniversary pe aur polaroid pics bhi khichvayi thi🧿🥰",
+"11 February 2026: Hum dono pehli baar ek saath susie karre the🤭🤭",
+"6 March 2026: Aapne aunty se milvaya🥰🧿",
+"11 March 2026: HUMARA BEST SEX🥰🧿❤️😉"
+];
+
+/* CREATE CHITS */
+
+let jar = document.getElementById("jar");
+
+messages.forEach((msg,i)=>{
+
+let chit=document.createElement("div");
+chit.className="chit";
+
+let top=Math.random()*360;
+let left=Math.random()*260;
+
+chit.style.top=top+"px";
+chit.style.left=left+"px";
+
+chit.onclick=()=>showMsg(i);
+
+jar.appendChild(chit);
+
+});
+
+/* SHOW MESSAGE */
+
+function showMsg(i){
+
+document.getElementById("message").innerText=messages[i];
+
+let popup=document.getElementById("popup");
+
+popup.style.display="block";
+
+}
+
+/* CLOSE */
+
+function closeMsg(){
+
+document.getElementById("popup").style.display="none";
+
+}
+
+/* FALLING HEARTS */
+
+function createHeart(){
+
+let heart=document.createElement("div");
+
+heart.className="heart";
+
+heart.innerHTML="❤";
+
+heart.style.left=Math.random()*100+"vw";
+
+heart.style.animationDuration=(Math.random()*3+3)+"s";
+
+document.body.appendChild(heart);
+
+setTimeout(()=>heart.remove(),6000);
+
+}
+
+setInterval(createHeart,300);
+
+</script>
+
+</body>
+</html>
